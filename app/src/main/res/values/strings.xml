@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">NEXORA</string>
+    <string name="tagline">One App. Endless Possibilities.</string>
+    <string name="subtitle_universe">Your Digital Universe</string>
+    <string name="header_made_by_prefix">Made by </string>
+    <string name="header_made_by_name">Aayush Sharma</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_ai">AI</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_profile">Profile</string>
+    <string name="action_get_started">Get Started</string>
+    <string name="action_next">Next</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_continue_google">Continue with Google</string>
+    <string name="action_continue_guest">Continue as Guest</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_clear_all">Clear All</string>
+    <string name="action_mark_all_read">Mark All Read</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
+    <string name="label_offline_banner">Offline Mode · Local tools ready</string>
+    <string name="label_online">Online</string>
+    <string name="label_guest_mode">Guest Mode</string>
+    <string name="label_cloud_synced">Cloud Synced</string>
+    <string name="notification_channel_name">NEXORA Reminders</string>
+    <string name="notification_channel_desc">Task reminders, timer alerts, and important NEXORA updates</string>
+</resources>

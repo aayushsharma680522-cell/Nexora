@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and preferences synced in the cloud",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "displayName": { "type": "string", "description": "Display username shown in profile and home greeting" },
+        "email": { "type": "string", "description": "Optional email address from Google account" },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL" },
+        "bio": { "type": "string", "description": "Optional user bio" },
+        "language": { "type": "string", "description": "Preferred UI language label" },
+        "themeMode": { "type": "string", "enum": ["DARK", "LIGHT", "SYSTEM"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "displayName", "createdAt"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "User-authored note with optional pinning and category",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of owner" },
+        "title": { "type": "string", "description": "Note title" },
+        "content": { "type": "string", "description": "Note body text" },
+        "category": { "type": "string", "description": "Note category label" },
+        "pinned": { "type": "boolean", "description": "Whether the note is pinned to the top" },
+        "colorIndex": { "type": "integer", "description": "Accent palette index (0..5)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "title", "content", "category", "pinned", "colorIndex", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "User task item with priority and completion flag",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of owner" },
+        "title": { "type": "string", "description": "Task title" },
+        "description": { "type": "string", "description": "Task details" },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "completed": { "type": "boolean", "description": "Whether the task is finished" },
+        "category": { "type": "string", "description": "Task category label" },
+        "dueDateMillis": { "type": "integer", "description": "Optional due date epoch millis" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "title", "description", "priority", "completed", "category", "createdAt", "updatedAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "AI Assistant conversation session header",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of owner" },
+        "title": { "type": "string", "description": "Conversation title" },
+        "preview": { "type": "string", "description": "Short preview snippet" },
+        "messageCount": { "type": "integer", "description": "Number of messages in session" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "title", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message inside an AI chat session",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of owner" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string", "description": "Message markdown content" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" }
+      },
+      "required": ["userId", "role", "text", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification entry for reminders and updates",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of owner" },
+        "title": { "type": "string", "description": "Notification title" },
+        "message": { "type": "string", "description": "Notification body text" },
+        "type": { "type": "string", "enum": ["WELCOME", "REMINDER", "UPDATE", "ALERT"] },
+        "read": { "type": "boolean", "description": "Whether the notification has been read" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" }
+      },
+      "required": ["userId", "title", "message", "type", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private user profile and preferences document"
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "Note" },
+      "description": "Private user notes collection"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "Task" },
+      "description": "Private user task list collection"
+    },
+    "/users/{userId}/chatSessions/{sessionId}": {
+      "schema": { "$ref": "ChatSession" },
+      "description": "Private AI Assistant chat session headers"
+    },
+    "/users/{userId}/chatSessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "Private AI Assistant messages inside a chat session"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "AppNotification" },
+      "description": "Private in-app notifications for a user"
+    }
+  }
+}
